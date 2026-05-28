@@ -18,7 +18,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from xgboost import XGBRegressor
 
 import mlflow
-import mlflow.xgboost
+import mlflow.sklearn
 
 DEFAULT_TRAIN = Path("data/processed/feature_engineered_train.csv")
 DEFAULT_EVAL = Path("data/processed/feature_engineered_eval.csv")
@@ -125,7 +125,7 @@ def tune_model(
     with mlflow.start_run(run_name="best_xgb_model"):
         mlflow.log_params(best_params)
         mlflow.log_metrics(best_metrics)
-        mlflow.xgboost.log_model(best_model, "model")
+        mlflow.sklearn.log_model(best_model, "model")
 
     return best_params, best_metrics
 
